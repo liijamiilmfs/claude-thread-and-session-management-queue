@@ -10,3 +10,11 @@ updates:
     target-branch: dev
     schedule:
       interval: monthly
+    groups:
+      # init and analyze must stay on the same version, so bump them together
+      codeql-action:
+        patterns:
+          - github/codeql-action/*
+        update-types:
+          - minor
+          - patch
