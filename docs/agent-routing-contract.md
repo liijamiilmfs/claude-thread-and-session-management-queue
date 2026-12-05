@@ -1,8 +1,8 @@
 <!-- Synced copy. Do not edit here. Master: Rule-0-Softworks/rule-0-softworks-platform, docs/config/. -->
 
-# Agent Routing and Capacity Contract v0.10
+# Agent Routing and Capacity Contract v0.11
 
-**Status:** Active policy. Replaces v0.9. Last reviewed: November 26, 2026.
+**Status:** Active policy. Replaces v0.10. Last reviewed: November 26, 2026.
 Next review due: by January 26, 2027.
 
 This contract says which model does which work, who approves, and when to
@@ -89,6 +89,10 @@ delegate, or be dispatched by a worker or reviewer.
 
 - Josh approves every slice before work starts. The tier is fixed at
   approval. The provider may be left open.
+- In the agent execution loop, Josh approves an issue by putting it in the
+  current cycle with the `agent-eligible` label, and starting the loop
+  approves the run. The plan takes each task's tier from the table in
+  section 1. That tier is then fixed.
 - No agent reclassifies its own work. A wrong tier pauses the work and goes
   back to Josh.
 - No agent widens its issue, repository, or authority by inference.
