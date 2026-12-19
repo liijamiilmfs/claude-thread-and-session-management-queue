@@ -1,9 +1,9 @@
 <!-- Synced copy. Do not edit here. Master: Rule-0-Softworks/rule-0-softworks-platform, docs/config/. -->
 
-# Agent Routing and Capacity Contract v0.11
+# Agent Routing and Capacity Contract v0.12
 
-**Status:** Active policy. Replaces v0.10. Last reviewed: November 26, 2026.
-Next review due: by January 26, 2027.
+**Status:** Active policy. Replaces v0.11. Last reviewed: December 18, 2026.
+Next review due: by February 18, 2027.
 
 This contract says which model does which work, who approves, and when to
 escalate. It applies to Codex, Claude, and Gemini agents alike. A model choice never
@@ -15,9 +15,9 @@ Check in this order. Stop at the first match.
 
 | Order | Tier | Use when | OpenAI | Claude | Gemini |
 |---|---|---|---|---|---|
-| 1 | Specialist | Inspected evidence shows a Specialist trigger (section 2). | GPT-6.2 Astra, high | Opus 5.5 high or Fable 5.2 (section 2) | Gemini 4 Carbon, highest level |
-| 2 | Efficient | Every Efficient condition holds (section 3). | GPT-6 Luna, max | Haiku 5.5 | Gemini 4 Hydrogen |
-| 3 | Standard | Everything else. | GPT-6.2 Sol, medium | Sonnet 5.5, medium | Gemini 4 Neon, high |
+| 1 | Specialist | Inspected evidence shows a Specialist trigger (section 2). | GPT-6.3 Astra, high | Fable 5.2, or Opus 5.5 high for trigger 3 only (section 2) | Gemini 4 Neon, high or higher, or Gemini 4 Carbon, highest level |
+| 2 | Efficient | Every Efficient condition holds (section 3). | GPT-6 Luna, max | Haiku 5.5 | Gemini Helium |
+| 3 | Standard | Everything else. | GPT-6.2 Sol, medium | Sonnet 5.5, medium | Gemini 4 Neon, medium |
 
 Standard moves to **high** (GPT-6.2 Sol high, Opus 5.5 high, Gemini 4 Neon xhigh) when the work has any of:
 
@@ -40,8 +40,8 @@ The work, as shown by inspected code or evidence, does one of these:
 
 | Trigger | OpenAI | Claude | Gemini |
 |---|---|---|---|
-| 1 or 4 | Astra high | Fable 5.2 | Carbon, highest level |
-| 2 or 3 | Astra high | Opus 5.5 high | Carbon, highest level |
+| 1, 2 or 4 | Astra high | Fable 5.2 | Neon, high or higher, or Carbon, highest level |
+| 3 | Astra high | Opus 5.5 high | Neon, high or higher, or Carbon, highest level |
 
 - Every Specialist assignment names the trigger and the evidence. If it
   cannot, use Standard.
@@ -97,8 +97,8 @@ delegate, or be dispatched by a worker or reviewer.
   back to Josh.
 - No agent widens its issue, repository, or authority by inference.
 - No agent merges a pull request.
-- Agents move Linear issues only among Triage, Backlog, To Do, and In
-  Progress.
+- Agents move Linear issues only among Triage, Backlog, To Do, In Progress,
+  and In Review.
 - One writer per repository at a time.
 - This contract outranks a slice contract. An exception needs Josh and ends
   with the slice.
@@ -113,12 +113,16 @@ for Josh, and the tier used with any escalation or exception.
 
 ## 6. Review
 
-- Specialist implementation always gets an independent reviewer. So does any
-  workflow that asks for one.
-- The reviewer matches the writer's tier and effort. An Efficient writer gets
-  a Standard medium reviewer.
+- Every change, docs and config included, gets an independent review by a
+  top-tier model: GPT-6.3 Astra high, Gemini 4 Carbon at its highest level,
+  or Fable 5.2 high. So does any workflow that asks for a code review.
 - The reviewer is a separate agent, is read-only, and may be from any
   provider. It does not delegate or become the writer for that slice.
+- Every review is posted on its PR as a comment, even one done before the PR
+  was opened. The comment names the reviewer model and effort.
+- The reviewer marks every finding as a must-have or a nit. A must-have
+  blocks the PR until it is fixed. Each nit names a Linear priority, and is
+  filed as a Linear issue at that priority.
 
 ## 7. PR feedback
 
@@ -130,6 +134,8 @@ A request from Josh to address feedback on a named PR is its own approval.
 - Still required: tests, secret checks, repository restrictions, and
   Specialist triggers (inspect the code first; a comment that mentions
   security is not a trigger on its own).
+- The review of a feedback fix is posted on the PR too, with the reviewer
+  model and effort.
 - Never force-push, resolve review threads, or merge.
 
 ## 8. Keeping lanes moving
@@ -154,11 +160,13 @@ A request from Josh to address feedback on a named PR is its own approval.
 
 - The Claude model names come from the current Claude 5 family. Their
   official capability and reasoning-level docs have not been checked yet.
-- GPT-6.2 Astra and GPT-6.2 Sol were checked on OpenAI's model docs on
-  November 26, 2026. The pages disagree on which reasoning levels Codex
-  offers for them.
+- GPT-6.3 Astra (`gpt-6.3-astra`) and GPT-6.2 Sol were checked on OpenAI's
+  model docs on December 18, 2026. Which reasoning levels Codex offers for
+  them was not checked.
 - Gemini 4 Neon (`gemini-4-neon`, levels high and xhigh) was checked on
-  Google's launch post on November 26, 2026.
-- Gemini 4 Carbon and Gemini 4 Hydrogen appear in Google's docs, but their
-  model IDs and thinking level names were not found. The next review checks
-  them.
+  Google's launch post on November 26, 2026. Josh confirmed a medium level on
+  December 19, 2026.
+- Gemini Helium (`gemini-helium`, levels minimal to xhigh) was checked on
+  Google's docs on December 19, 2026.
+- Gemini 4 Carbon (`gemini-4-carbon`) appears in Google's docs, but its
+  thinking level names were not found. The next review checks them.
