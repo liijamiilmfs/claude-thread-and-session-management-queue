@@ -1,8 +1,8 @@
 <!-- Synced copy. Do not edit here. Master: Rule-0-Softworks/rule-0-softworks-platform, docs/config/. -->
 
-# Agent Routing and Capacity Contract v0.12
+# Agent Routing and Capacity Contract v0.13
 
-**Status:** Active policy. Replaces v0.11. Last reviewed: December 18, 2026.
+**Status:** Active policy. Replaces v0.12. Routing amendment December 25, 2026. Last reviewed: December 18, 2026.
 Next review due: by February 18, 2027.
 
 This contract says which model does which work, who approves, and when to
@@ -15,11 +15,11 @@ Check in this order. Stop at the first match.
 
 | Order | Tier | Use when | OpenAI | Claude | Gemini |
 |---|---|---|---|---|---|
-| 1 | Specialist | Inspected evidence shows a Specialist trigger (section 2). | GPT-6.3 Astra, high | Fable 5.2, or Opus 5.5 high for trigger 3 only (section 2) | Gemini 4 Neon, high or higher, or Gemini 4 Carbon, highest level |
+| 1 | Specialist | Inspected evidence shows a Specialist trigger (section 2). | GPT-6.3 Astra, high | Fable 5.2, or Opus 5.6 high for trigger 3 only (section 2) | Gemini 4 Neon, high or higher, or Gemini 4 Carbon, highest level |
 | 2 | Efficient | Every Efficient condition holds (section 3). | GPT-6 Luna, max | Haiku 5.5 | Gemini Helium |
-| 3 | Standard | Everything else. | GPT-6.2 Sol, medium | Sonnet 5.5, medium | Gemini 4 Neon, medium |
+| 3 | Standard | Everything else. | GPT-6.2 Sol, medium | Sonnet 5.6, medium | Gemini 4 Neon, medium |
 
-Standard moves to **high** (GPT-6.2 Sol high, Opus 5.5 high, Gemini 4 Neon xhigh) when the work has any of:
+Standard moves to **high** (GPT-6.2 Sol high, Opus 5.6 high, Gemini 4 Neon xhigh) when the work has any of:
 
 - ambiguity that could change the result, the approach, or the checks
 - parts that depend on each other and need coordinated decisions
@@ -41,7 +41,7 @@ The work, as shown by inspected code or evidence, does one of these:
 | Trigger | OpenAI | Claude | Gemini |
 |---|---|---|---|
 | 1, 2 or 4 | Astra high | Fable 5.2 | Neon, high or higher, or Carbon, highest level |
-| 3 | Astra high | Opus 5.5 high | Neon, high or higher, or Carbon, highest level |
+| 3 | Astra high | Opus 5.6 high | Neon, high or higher, or Carbon, highest level |
 
 - Every Specialist assignment names the trigger and the evidence. If it
   cannot, use Standard.
